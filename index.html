@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARYA // LEVEL 14 ☕✨</title>
+    <style>
+        :root {
+            --bg: #fffcf2;
+            --text: #402218;
+            --accent: #ff8e9e;
+            --secondary: #eb5e28;
+            --card: #ffffff;
+            --glow: 0 0 15px rgba(255, 142, 158, 0.5);
+        }
+
+        .dark-mode {
+            --bg: #1a1a1a;
+            --text: #fffcf2;
+            --accent: #eb5e28;
+            --card: #2d2d2d;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Avenir', 'Helvetica', sans-serif;
+            margin: 0;
+            transition: background 1s ease, color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+            scroll-behavior: smooth;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 142, 158, 0.1) 0%, transparent 80%);
+            z-index: -2;
+            animation: pulseBg 8s infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            from { transform: scale(1); opacity: 0.5; }
+            to { transform: scale(1.2); opacity: 1; }
+        }
+
+        .floating-emoji {
+            position: fixed;
+            z-index: -1;
+            animation: drift 8s infinite linear;
+            font-size: 2.5rem;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(110vh) rotate(0deg); }
+            to { transform: translateY(-15vh) rotate(360deg); }
+        }
+
+        /* NEW GLITTER FALL ANIMATION */
+        .glitter-sparkle {
+            position: fixed;
+            top: -5vh;
+            z-index: 3000;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        nav {
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 252, 242, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .glitch {
+            font-size: clamp(3.5rem, 18vw, 7rem);
+            font-weight: 900;
+            margin: 0;
+            cursor: pointer;
+            text-shadow: 4px 4px 0px var(--accent);
+            transition: 0.2s;
+            animation: floatText 3s infinite ease-in-out;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tagline {
+            background: var(--text);
+            color: var(--accent);
+            padding: 8px 25px;
+            font-weight: bold;
+            transform: rotate(1deg);
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: 5px 5px 0px var(--secondary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 15px 15px 0px var(--text);
+            border: 4px solid var(--text);
+            text-align: left;
+            transition: 0.3s;
+        }
+        .card:hover { transform: translate(-5px, -5px); box-shadow: 20px 20px 0px var(--secondary); }
+
+        #secret-message {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%; max-width: 500px;
+            background: var(--accent);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            z-index: 2000;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            border: 5px solid white;
+        }
+
+        .btn-main {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(235, 94, 40, 0.4);
+            transition: 0.3s;
+        }
+        .btn-main:hover { transform: scale(1.1) rotate(-2deg); background: var(--text); }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 35px 15px;
+            border: 1px solid #eee;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            transition: 0.4s;
+            cursor: pointer;
+            color: #333;
+        }
+        .polaroid:hover { transform: scale(1.2) rotate(0deg) !important; z-index: 50; }
+
+        #countdown { font-size: 2rem; font-weight: bold; color: var(--secondary); margin-bottom: 20px; }
+
+        .mixer-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .visual-cup {
+            width: 100px;
+            height: 120px;
+            border: 4px solid var(--text);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.1);
+        }
+        #liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 0%;
+            background: var(--secondary);
+            transition: height 0.5s ease;
+        }
+        .drink-maker {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .ingredient-btn {
+            background: var(--bg);
+            border: 2px solid var(--text);
+            padding: 10px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .ingredient-btn:hover { background: var(--accent); color: white; }
+        #drink-result { margin-top: 15px; font-weight: bold; color: var(--secondary); }
+
+        footer {
+            padding: 50px 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body onclick="createPulse(event)">
+
+    <nav>
+        <div style="font-weight: 900; font-size: 1.5rem;">ARYA.14</div>
+        <button class="btn-main" style="padding: 10px 20px; font-size: 0.9rem;" onclick="toggleMode()">✨ DARK OR WHITE MODE</button>
+    </nav>
+
+    <header style="height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+        <div id="countdown">LOADING BIRTHDAY...</div>
+        <h1 class="glitch" onclick="megaCelebrate()">ARYA!</h1>
+        <div><div class="tagline">MY FAVORITE COMPANION ☕</div></div>
+        <p style="font-size: 1.2rem; margin-top: 20px;">The world's best 14-year-old barista-in-training.</p>
+        <div style="margin-top: 40px;">
+            <button class="btn-main" onclick="openSecret()">OPEN MY LETTER 💌</button>
+        </div>
+    </header>
+
+    <div class="container" id="explore">
+        
+        <div class="card" style="text-align: center; background: var(--text); color: white;">
+            <h2 style="color: var(--accent);">🔥 ACHIEVEMENT UNLOCKED</h2>
+            <p style="font-size: 1.5rem;">"Successfully survived 13 years of being iconic."</p>
+            <p>New Perks: +10 Sarcasm, +100 Coffee Knowledge, ∞ Loyalty</p>
+        </div>
+
+        <div class="card">
+            <h2>📸 Flip a Memory</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="polaroid" style="transform: rotate(-5deg);" onclick="alert('I love how we can go from talking about coffee to deep philosophy in two seconds.')">☕ THE THOUGHTS</div>
+                <div class="polaroid" style="transform: rotate(5deg);" onclick="alert('Nobody has a better music taste or aesthetic than you. Fact.')">🎵 THE TASTE</div>
+                <div class="polaroid" style="transform: rotate(-3deg);" onclick="alert('14 years of you making the world better.')">🎈 THE AGE</div>
+                <div class="polaroid" style="transform: rotate(4deg);" onclick="alert('I’m not lucky to have you as my best friend, I’m grateful cause we both earned this bond!')">💖 THE US</div>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h2>🎁 THE ULTIMATE SURPRISE</h2>
+            <p>Don't just click... PRESS AND HOLD the cup below!</p>
+            <div id="cup-holder" onmousedown="startHold()" onmouseup="endHold()" ontouchstart="startHold()" ontouchend="endHold()" 
+                 style="font-size: 6rem; cursor: pointer; user-select: none; transition: 0.2s;">
+                ☕
+            </div>
+            <div id="hold-progress" style="height: 10px; background: var(--accent); width: 0%; margin-top: 20px; border-radius: 5px; transition: 0.1s;"></div>
+        </div>
+
+        <div class="card">
+            <h2>🧪 The Arya-Drink Lab</h2>
+            <p>Mix 3 ingredients to brew your Birthday Vibe:</p>
+            <div class="mixer-container">
+                <div class="visual-cup">
+                    <div id="liquid"></div>
+                </div>
+                <div class="drink-maker">
+                    <button class="ingredient-btn" onclick="addIngred('Espresso', '#4b2c20')">☕ Espresso</button>
+                    <button class="ingredient-btn" onclick="addIngred('Glitter', '#ff8e9e')">✨ Glitter</button>
+                    <button class="ingredient-btn" onclick="addIngred('Chaos', '#eb5e28')">🌪️ Chaos</button>
+                    <button class="ingredient-btn" onclick="addIngred('Laughter', '#ffd166')">😂 Laughter</button>
+                    <button class="ingredient-btn" onclick="addIngred('Philosophy', '#073b4c')">📖 Philosophy</button>
+                </div>
+                <div id="drink-result">Waiting for the perfect blend...</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="secret-message">
+        <h2>To My Best Friend Arya,</h2>
+        <p>You aren't just a friend; you're my companion in every sense of the word. From every coffee run to every stupid joke, you make life feel like a main character moment. Happy 14th Birthday! I can't wait to see what this year brings for us.</p>
+        <button class="btn-main" style="background: white; color: var(--accent);" onclick="closeSecret()">CLOSE WITH LOVE ❤️</button>
+    </div>
+
+    <footer>
+        <p>14 years of Arya. Still the best blend ever.</p>
+        <p><strong>© 2026 Arya Birthday Edition | All Rights Reserved</strong></p>
+    </footer>
+
+    <script>
+        function updateCountdown() {
+            const text = ["HAPPY BIRTHDAY!", "LEVEL 14 ACTIVATED", "COFFEE TIME!", "VIBE CHECK: PASSED"];
+            document.getElementById('countdown').innerText = text[Math.floor(Math.random()*text.length)];
+        }
+        setInterval(updateCountdown, 3000);
+
+        function toggleMode() { document.body.classList.toggle('dark-mode'); }
+
+        function openSecret() { 
+            document.getElementById('secret-message').style.display = 'block'; 
+            glitterFall(); // Trigger top-to-bottom glitter
+        }
+        function closeSecret() { document.getElementById('secret-message').style.display = 'none'; }
+
+        // FUNCTION FOR TOP-TO-BOTTOM GLITTER
+        function glitterFall() {
+            const sparkles = ['✨', '⭐', '💖', '✨', '❄️'];
+            for(let i=0; i<50; i++) {
+                const s = document.createElement('div');
+                s.innerText = sparkles[Math.floor(Math.random()*sparkles.length)];
+                s.className = 'glitter-sparkle';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                s.style.animationDelay = (Math.random() * 2) + 's';
+                s.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 4000);
+            }
+        }
+
+        function megaCelebrate() {
+            for(let i=0; i<100; i++) {
+                setTimeout(() => celebrate(['☕','✨','💖','🎉','🎈'][Math.floor(Math.random()*5)]), i * 20);
+            }
+        }
+
+        function celebrate(emoji) {
+            const e = document.createElement('div');
+            e.innerText = emoji;
+            e.className = 'floating-emoji';
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+            e.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+
+        // Mixer Logic
+        let mix = [];
+        function addIngred(name, color) {
+            if(mix.length >= 3) {
+                mix = [];
+                document.getElementById('liquid').style.height = '0%';
+            }
+            mix.push(name);
+            const liquid = document.getElementById('liquid');
+            liquid.style.height = (mix.length * 33.3) + '%';
+            liquid.style.backgroundColor = color;
+            document.getElementById('drink-result').innerText = "Added: " + mix.join(' + ');
+            if(mix.length === 3) {
+                setTimeout(() => {
+                    alert("Brewed! This mix confirms you are " + mix[0] + ", a bit of " + mix[1] + ", and a whole lot of " + mix[2] + "!");
+                    megaCelebrate();
+                }, 500);
+            }
+        }
+
+        let holdTimer;
+        let width = 0;
+        function startHold() {
+            holdTimer = setInterval(() => {
+                width += 5;
+                document.getElementById('hold-progress').style.width = width + '%';
+                document.getElementById('cup-holder').style.transform = `scale(${1 + width/100})`;
+                if(width >= 100) {
+                    clearInterval(holdTimer);
+                    alert("“I say let the world go to hell, but I should always have my tea.” — Fyodor Dostoevsky (Or in our case, coffee!)");
+                    megaCelebrate();
+                    width = 0;
+                }
+            }, 50);
+        }
+        function endHold() {
+            clearInterval(holdTimer);
+            width = 0;
+            document.getElementById('hold-progress').style.width = '0%';
+            document.getElementById('cup-holder').style.transform = 'scale(1)';
+        }
+
+        function createPulse(e) {
+            const dot = document.createElement('div');
+            dot.style.position = 'fixed';
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            dot.style.width = '20px'; dot.style.height = '20px';
+            dot.style.border = '2px solid var(--accent)';
+            dot.style.borderRadius = '50%';
+            dot.style.pointerEvents = 'none';
+            dot.style.transition = 'transform 0.6s, opacity 0.6s';
+            dot.style.zIndex = '9999';
+            document.body.appendChild(dot);
+            setTimeout(() => { dot.style.transform = 'scale(10)'; dot.style.opacity = '0'; }, 10);
+            setTimeout(() => dot.remove(), 600);
+        }
+    </script>
+</body>
+</html>
